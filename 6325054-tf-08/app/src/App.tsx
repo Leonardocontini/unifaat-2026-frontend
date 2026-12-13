@@ -3,7 +3,9 @@ import type { Task, Filter } from "./types";
 import { TaskForm } from "./components/TaskForm";
 import { TaskList } from "./components/TaskList";
 
-function App() {
+type Props = Record<string, never>;
+
+function App(_props: Props) {
   const [tasks, setTasks] = useState<Task[]>([]);
   const [filter, setFilter] = useState<Filter>("all");
 

@@ -1,7 +1,7 @@
 {
   "verdict": "CHANGES_REQUESTED",
   "findings": [
-    "`strict: true` missing from tsconfig.app.json — The requirement mandates TypeScript strict mode. tsconfig.app.json has individual lint flags but no `strict: true`, leaving strictNullChecks, noImplicitAny, strictFunctionTypes, and related checks disabled. Add \"strict\": true to compilerOptions in tsconfig.app.json and confirm npx tsc --noEmit still exits 0."
+    "`type Props` missing from `App.tsx` — The rule requires `type Props` in every component file. `App` takes no external props but the rule provides no exception. Add `type Props = Record<string, never>` (or an equivalent empty-props alias) before `function App()`."
   ],
   "reviewDoc": "/home/leonardocontini/Área de trabalho/prova luan/unifaat-2026-frontend/.agents/tasks/6325054-tf-08/review.md"
 }
