@@ -74,16 +74,16 @@ export default function assignTaskModalListeners(currentUserId: number): void {
       submitBtn.disabled = true;
 
       const tasksContainer = document.querySelector("#tasks-container");
-      if (tasksContainer) {
-        const alert = document.createElement("div");
-        alert.className = "alert alert-success alert-dismissible fade show mt-2";
-        alert.role = "alert";
-        alert.innerHTML = `Tarefa criada e atribuída para <strong>${targetUserName}</strong>!
-          <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Fechar"></button>`;
-        tasksContainer.prepend(alert);
-      } else {
+      if (!tasksContainer) {
         window.alert(`Tarefa criada e atribuída para ${targetUserName}!`);
+        return;
       }
+      const alertEl = document.createElement("div");
+      alertEl.className = "alert alert-success alert-dismissible fade show mt-2";
+      alertEl.role = "alert";
+      alertEl.innerHTML = `Tarefa criada e atribuída para <strong>${targetUserName}</strong>!
+          <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Fechar"></button>`;
+      tasksContainer.prepend(alertEl);
 
       if (targetUserId === currentUserId) {
         const { default: tasksListRender } = await import("../render/tasksListRender");
